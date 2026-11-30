@@ -1,0 +1,55 @@
+
+package com.example.myplants.viewmodel
+
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.myplants.data.Plant
+import com.example.myplants.data.PlantRepository
+import kotlinx.coroutines.launch
+
+class PlantViewModel(
+    private val repository: PlantRepository
+) : ViewModel() {
+
+    val allPlants: LiveData<List<Plant>> =
+        repository.allPlants
+
+    fun getPlantById(id: Int): LiveData<Plant?> {
+        return repository.getPlantById(id)
+    }
+
+    fun insertPlant(plant: Plant) {
+        viewModelScope.launch {
+            repository.insertPlant(plant)
+        }
+    }
+
+    fun updatePlant(plant: Plant) {
+        viewModelScope.launch {
+            repository.updatePlant(plant)
+        }
+    }
+
+    fun deletePlant(plant: Plant) {
+        viewModelScope.launch {
+            repository.deletePlant(plant)
+        }
+    }
+
+    fun waterPlant(plant: Plant) {
+        updatePlant(
+            plant.copy(
+                lastWatered = System.currentTimeMillis()
+            )
+        )
+    }
+
+    fun fertilizePlant(plant: Plant) {
+        updatePlant(
+            plant.copy(
+                lastFertilized = System.currentTimeMillis()
+            )
+        )
+    }
+}
