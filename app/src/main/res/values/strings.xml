@@ -1,3 +1,27 @@
+
 <resources>
     <string name="app_name">My Plants</string>
+
+    <string name="home_welcome">Welcome to</string>
+    <string name="home_subtitle">Grow with love, every day.</string>
+    <string name="home_today_care">Today\'s care</string>
+    <string name="home_no_care">No upcoming care tasks</string>
+    <string name="home_collection">My collection</string>
+    <string name="home_zero_plants">0 plants</string>
+    <string name="home_empty_collection">Your garden starts here</string>
+    <string name="home_view_plants">View my plants</string>
+    <string name="home_add_plant">+ Add plant</string>
+
+
+    <string name="home_collection_message">Your beautiful plant collection</string>
+
+    <plurals name="plant_count">
+        <item quantity="one">%d plant</item>
+        <item quantity="other">%d plants</item>
+    </plurals>
+
+
+    <string name="plants_title">My Plants</string>
+    <string name="plants_subtitle">Manage your green collection</string>
+
 </resources>
