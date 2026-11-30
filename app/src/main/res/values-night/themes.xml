@@ -1,7 +1,31 @@
+
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+
     <style name="Base.Theme.MyPlants" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
+
+        <!-- Primary colors -->
+        <item name="colorPrimary">@color/green_dark_mode</item>
+        <item name="colorOnPrimary">@color/background_dark</item>
+        <item name="colorPrimaryContainer">@color/primary_green</item>
+        <item name="colorOnPrimaryContainer">@color/text_light</item>
+
+        <!-- Secondary colors -->
+        <item name="colorSecondary">@color/light_green</item>
+        <item name="colorOnSecondary">@color/background_dark</item>
+
+        <!-- Background and surfaces -->
+        <item name="android:colorBackground">@color/background_dark</item>
+        <item name="colorOnBackground">@color/text_light</item>
+        <item name="colorSurface">@color/card_dark</item>
+        <item name="colorOnSurface">@color/text_light</item>
+        <item name="colorSurfaceVariant">@color/primary_green</item>
+        <item name="colorOnSurfaceVariant">@color/light_green</item>
+
+        <!-- System bars -->
+        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="android:navigationBarColor">@color/background_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+
     </style>
+
 </resources>
