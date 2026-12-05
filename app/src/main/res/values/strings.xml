@@ -91,4 +91,6 @@
 
     <string name="details_delete_confirm">Delete</string>
     <string name="error_plant_delete">Unable to delete the plant</string>
+
+    <string name="error_plant_care">Unable to record plant care</string>
 </resources>

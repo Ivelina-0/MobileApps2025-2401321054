@@ -121,8 +121,81 @@ class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
             }
         }
 
-        view.findViewById<View>(R.id.buttonMarkWatered).isEnabled = false
-        view.findViewById<View>(R.id.buttonMarkFertilized).isEnabled = false
+
+        val buttonWatered =
+            view.findViewById<View>(R.id.buttonMarkWatered)
+
+        val buttonFertilized =
+            view.findViewById<View>(R.id.buttonMarkFertilized)
+
+        fun recordCare(isWatering: Boolean) {
+
+            val plant = currentPlant ?: return
+
+            val updatedPlant = if (isWatering) {
+                plant.copy(
+                    lastWatered = System.currentTimeMillis()
+                )
+            } else {
+                plant.copy(
+                    lastFertilized = System.currentTimeMillis()
+                )
+            }
+
+            buttonWatered.isEnabled = false
+            buttonFertilized.isEnabled = false
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                try {
+                    viewModel.savePlantChanges(updatedPlant)
+
+                    currentPlant = updatedPlant
+                    displayPlant(view, updatedPlant)
+
+                    val message = if (isWatering) {
+                        R.string.details_watered_success
+                    } else {
+                        R.string.details_fertilized_success
+                    }
+
+                    Toast.makeText(
+                        requireContext(),
+                        message,
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                } catch (exception: CancellationException) {
+                    throw exception
+
+                } catch (exception: Exception) {
+
+                    android.util.Log.e(
+                        "PlantDetails",
+                        "Care update failed",
+                        exception
+                    )
+
+                    Toast.makeText(
+                        requireContext(),
+                        R.string.error_plant_care,
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                } finally {
+                    buttonWatered.isEnabled = true
+                    buttonFertilized.isEnabled = true
+                }
+            }
+        }
+
+        buttonWatered.setOnClickListener {
+            recordCare(true)
+        }
+
+        buttonFertilized.setOnClickListener {
+            recordCare(false)
+        }
+
     }
 
     private fun displayPlant(view: View, plant: Plant) {
