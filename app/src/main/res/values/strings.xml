@@ -88,4 +88,7 @@
     <string name="edit_plant_subtitle">Update your plant information.</string>
     <string name="edit_plant_save">Save changes</string>
     <string name="error_plant_update">Unable to update the plant</string>
+
+    <string name="details_delete_confirm">Delete</string>
+    <string name="error_plant_delete">Unable to delete the plant</string>
 </resources>

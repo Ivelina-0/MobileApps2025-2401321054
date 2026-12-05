@@ -60,4 +60,9 @@ class PlantViewModel(
     suspend fun savePlantChanges(plant: Plant) {
         repository.updatePlant(plant)
     }
+
+    suspend fun removePlant(plant: Plant) {
+        repository.deletePlant(plant)
+    }
+
 }

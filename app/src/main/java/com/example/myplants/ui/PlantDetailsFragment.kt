@@ -15,6 +15,11 @@ import com.example.myplants.viewmodel.PlantViewModelFactory
 import java.text.DateFormat
 import java.util.Calendar
 import java.util.Date
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
 class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
 
@@ -67,7 +72,55 @@ class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
                 }
             }
 
-        view.findViewById<View>(R.id.buttonDeletePlant).isEnabled = false
+
+        val buttonDelete =
+            view.findViewById<View>(R.id.buttonDeletePlant)
+
+        buttonDelete.setOnClickListener {
+            currentPlant?.let { plant ->
+
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.details_delete_title)
+                    .setMessage(
+                        getString(
+                            R.string.details_delete_message,
+                            plant.name
+                        )
+                    )
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .setPositiveButton(R.string.details_delete_confirm) { _, _ ->
+
+                        buttonDelete.isEnabled = false
+
+                        viewLifecycleOwner.lifecycleScope.launch {
+                            try {
+                                viewModel.removePlant(plant)
+
+                                if (findNavController().currentDestination?.id ==
+                                    R.id.plantDetailsFragment
+                                ) {
+                                    findNavController().popBackStack()
+                                }
+
+                            } catch (exception: CancellationException) {
+                                throw exception
+
+                            } catch (exception: Exception) {
+                                android.util.Log.e("PlantDetails", "Delete failed", exception)
+                                buttonDelete.isEnabled = true
+
+                                Toast.makeText(
+                                    requireContext(),
+                                    R.string.error_plant_delete,
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
+                    }
+                    .show()
+            }
+        }
+
         view.findViewById<View>(R.id.buttonMarkWatered).isEnabled = false
         view.findViewById<View>(R.id.buttonMarkFertilized).isEnabled = false
     }
