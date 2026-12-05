@@ -41,4 +41,20 @@
     <string name="error_plant_name">Please enter a plant name</string>
     <string name="error_plant_interval">Please enter a positive number</string>
     <string name="error_plant_save">Unable to save the plant</string>
+
+
+    <string name="plant_unknown_species">Species not specified</string>
+    <string name="plant_unknown_location">Location not specified</string>
+    <string name="plants_empty">Your collection is empty. Add your first plant!</string>
+
+    <plurals name="plant_watering_interval">
+        <item quantity="one">Water every %d day</item>
+        <item quantity="other">Water every %d days</item>
+    </plurals>
+
+    <plurals name="plant_fertilizing_interval">
+        <item quantity="one">Fertilize every %d day</item>
+        <item quantity="other">Fertilize every %d days</item>
+    </plurals>
+
 </resources>
