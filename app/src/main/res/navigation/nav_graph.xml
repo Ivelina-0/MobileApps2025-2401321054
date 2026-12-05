@@ -31,6 +31,10 @@
             android:id="@+id/action_plantsFragment_to_addPlantFragment"
             app:destination="@id/addPlantFragment" />
 
+        <action
+            android:id="@+id/action_plantsFragment_to_plantDetailsFragment"
+            app:destination="@id/plantDetailsFragment" />
+
     </fragment>
 
     <fragment
@@ -38,5 +42,17 @@
         android:name="com.example.myplants.ui.AddPlantFragment"
         android:label="Add plant"
         tools:layout="@layout/fragment_add_plant" />
+
+    <fragment
+        android:id="@+id/plantDetailsFragment"
+        android:name="com.example.myplants.ui.PlantDetailsFragment"
+        android:label="Plant details"
+        tools:layout="@layout/fragment_plant_details">
+
+        <argument
+            android:name="plantId"
+            app:argType="integer" />
+
+    </fragment>
 
 </navigation>

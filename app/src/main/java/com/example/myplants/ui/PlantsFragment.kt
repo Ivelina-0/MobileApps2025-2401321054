@@ -32,9 +32,18 @@ class PlantsFragment : Fragment(R.layout.fragment_plants) {
         val recyclerPlants =
             view.findViewById<RecyclerView>(R.id.recyclerPlants)
 
-        val adapter = PlantAdapter {
-            // Plant details will be added in the next stage.
+        val adapter = PlantAdapter { plant ->
+
+            val arguments = Bundle().apply {
+                putInt("plantId", plant.id)
+            }
+
+            findNavController().navigate(
+                R.id.action_plantsFragment_to_plantDetailsFragment,
+                arguments
+            )
         }
+
 
         recyclerPlants.layoutManager =
             LinearLayoutManager(requireContext())

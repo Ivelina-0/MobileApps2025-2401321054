@@ -57,4 +57,31 @@
         <item quantity="other">Fertilize every %d days</item>
     </plurals>
 
+
+    <string name="details_back">Back</string>
+    <string name="details_information">Plant information</string>
+    <string name="details_watering">Watering</string>
+    <string name="details_fertilizing">Fertilizing</string>
+    <string name="details_notes">Notes</string>
+    <string name="details_mark_watered">Mark as watered</string>
+    <string name="details_mark_fertilized">Mark as fertilized</string>
+    <string name="details_edit">Edit plant</string>
+    <string name="details_delete">Delete plant</string>
+    <string name="details_location_format">Location: %1$s</string>
+    <string name="details_sunlight_format">Sunlight: %1$s</string>
+    <string name="details_condition_format">Condition: %1$s</string>
+    <string name="details_acquired_format">Added: %1$s</string>
+    <string name="details_last_watered">Last watered: %1$s</string>
+    <string name="details_last_fertilized">Last fertilized: %1$s</string>
+    <string name="details_next_watering">Next watering: %1$s</string>
+    <string name="details_next_fertilizing">Next fertilizing: %1$s</string>
+    <string name="details_not_specified">Not specified</string>
+    <string name="details_not_recorded">Not yet recorded</string>
+    <string name="details_no_notes">No notes added</string>
+    <string name="details_watered_success">Watering recorded</string>
+    <string name="details_fertilized_success">Fertilizing recorded</string>
+    <string name="details_delete_title">Delete plant?</string>
+    <string name="details_delete_message">Are you sure you want to delete %1$s?</string>
+    <string name="details_delete_success">Plant deleted</string>
+
 </resources>
