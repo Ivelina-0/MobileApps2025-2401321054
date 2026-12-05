@@ -93,4 +93,10 @@
     <string name="error_plant_delete">Unable to delete the plant</string>
 
     <string name="error_plant_care">Unable to record plant care</string>
+
+
+    <string name="home_no_care_today">No care tasks due today</string>
+    <string name="home_care_due">Watering: %1$d\nFertilizing: %2$d</string>
+    <string name="home_next_care">Next care: %1$s</string>
+
 </resources>
