@@ -1,4 +1,3 @@
-
 <resources>
     <string name="app_name">My Plants</string>
 
@@ -24,4 +23,22 @@
     <string name="plants_title">My Plants</string>
     <string name="plants_subtitle">Manage your green collection</string>
 
+
+    <string name="add_plant_title">Add plant</string>
+    <string name="add_plant_subtitle">Welcome a new plant to your collection.</string>
+    <string name="add_plant_name">Plant name *</string>
+    <string name="add_plant_species">Species</string>
+    <string name="add_plant_location">Location</string>
+    <string name="add_plant_watering">Watering interval (days)</string>
+    <string name="add_plant_fertilizing">Fertilizing interval (days)</string>
+    <string name="add_plant_sunlight">Sunlight</string>
+    <string name="add_plant_notes">Notes</string>
+    <string name="add_plant_save">Save plant</string>
+    <string name="add_plant_cancel">Cancel</string>
+    <string name="add_plant_default_watering">7</string>
+    <string name="add_plant_default_fertilizing">30</string>
+
+    <string name="error_plant_name">Please enter a plant name</string>
+    <string name="error_plant_interval">Please enter a positive number</string>
+    <string name="error_plant_save">Unable to save the plant</string>
 </resources>

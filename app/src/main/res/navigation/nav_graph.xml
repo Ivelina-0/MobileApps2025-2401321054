@@ -1,4 +1,4 @@
-
+<?xml version="1.0" encoding="utf-8"?>
 <navigation xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -15,12 +15,28 @@
             android:id="@+id/action_homeFragment_to_plantsFragment"
             app:destination="@id/plantsFragment" />
 
+        <action
+            android:id="@+id/action_homeFragment_to_addPlantFragment"
+            app:destination="@id/addPlantFragment" />
+
     </fragment>
 
     <fragment
         android:id="@+id/plantsFragment"
         android:name="com.example.myplants.ui.PlantsFragment"
         android:label="My Plants"
-        tools:layout="@layout/fragment_plants" />
+        tools:layout="@layout/fragment_plants">
+
+        <action
+            android:id="@+id/action_plantsFragment_to_addPlantFragment"
+            app:destination="@id/addPlantFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/addPlantFragment"
+        android:name="com.example.myplants.ui.AddPlantFragment"
+        android:label="Add plant"
+        tools:layout="@layout/fragment_add_plant" />
 
 </navigation>

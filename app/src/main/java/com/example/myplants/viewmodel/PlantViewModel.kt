@@ -52,4 +52,9 @@ class PlantViewModel(
             )
         )
     }
+
+    suspend fun savePlant(plant: Plant) {
+        repository.insertPlant(plant)
+    }
+
 }

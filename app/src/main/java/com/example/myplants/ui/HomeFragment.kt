@@ -63,5 +63,8 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     R.id.action_homeFragment_to_plantsFragment
                 )
             }
+        view.findViewById<View>(R.id.buttonAddPlant).setOnClickListener {
+            findNavController().navigate(R.id.action_homeFragment_to_addPlantFragment)
+        }
     }
 }
