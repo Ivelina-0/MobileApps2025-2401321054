@@ -51,7 +51,22 @@ class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
                 findNavController().popBackStack()
             }
 
-        view.findViewById<View>(R.id.buttonEditPlant).isEnabled = false
+
+        view.findViewById<View>(R.id.buttonEditPlant)
+            .setOnClickListener {
+                currentPlant?.let { plant ->
+
+                    val arguments = Bundle().apply {
+                        putInt("plantId", plant.id)
+                    }
+
+                    findNavController().navigate(
+                        R.id.action_plantDetailsFragment_to_addPlantFragment,
+                        arguments
+                    )
+                }
+            }
+
         view.findViewById<View>(R.id.buttonDeletePlant).isEnabled = false
         view.findViewById<View>(R.id.buttonMarkWatered).isEnabled = false
         view.findViewById<View>(R.id.buttonMarkFertilized).isEnabled = false

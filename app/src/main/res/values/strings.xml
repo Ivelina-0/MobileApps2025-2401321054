@@ -84,4 +84,8 @@
     <string name="details_delete_message">Are you sure you want to delete %1$s?</string>
     <string name="details_delete_success">Plant deleted</string>
 
+    <string name="edit_plant_title">Edit plant</string>
+    <string name="edit_plant_subtitle">Update your plant information.</string>
+    <string name="edit_plant_save">Save changes</string>
+    <string name="error_plant_update">Unable to update the plant</string>
 </resources>

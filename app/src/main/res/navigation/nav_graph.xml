@@ -40,8 +40,15 @@
     <fragment
         android:id="@+id/addPlantFragment"
         android:name="com.example.myplants.ui.AddPlantFragment"
-        android:label="Add plant"
-        tools:layout="@layout/fragment_add_plant" />
+        android:label="Plant form"
+        tools:layout="@layout/fragment_add_plant">
+
+        <argument
+            android:name="plantId"
+            app:argType="integer"
+            android:defaultValue="-1" />
+
+    </fragment>
 
     <fragment
         android:id="@+id/plantDetailsFragment"
@@ -52,6 +59,10 @@
         <argument
             android:name="plantId"
             app:argType="integer" />
+
+        <action
+            android:id="@+id/action_plantDetailsFragment_to_addPlantFragment"
+            app:destination="@id/addPlantFragment" />
 
     </fragment>
 

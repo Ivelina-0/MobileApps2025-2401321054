@@ -57,4 +57,7 @@ class PlantViewModel(
         repository.insertPlant(plant)
     }
 
+    suspend fun savePlantChanges(plant: Plant) {
+        repository.updatePlant(plant)
+    }
 }
