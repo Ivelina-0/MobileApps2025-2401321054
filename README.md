@@ -272,41 +272,35 @@ git clone https://github.com/Ivelina-0/MobileApps2025-2401321054.git
 
 #
 
+
 ## 14. Екранни снимки
 
-### Начален екран без добавени растения
+### Начален екран
 
-![Empty Home Screen](screenshots/home_empty.png)
+| Без добавени растения | С добавени растения |
+|:---:|:---:|
+| <img src="screenshots/home_empty.png" width="250"> | <img src="screenshots/home.png" width="250"> |
 
-### Начален екран с добавени растения
+### Колекция и добавяне на растения
 
-![Home Screen](screenshots/home.png)
+| Колекция от растения | Добавяне на растение |
+|:---:|:---:|
+| <img src="screenshots/plants.png" width="250"> | <img src="screenshots/add_plant.png" width="250"> |
 
-### Колекция от растения
+### Детайлна информация и камера
 
-![My Plants](screenshots/plants.png)
-
-### Добавяне на растение
-
-![Add Plant](screenshots/add_plant.png)
-
-### Детайлна информация
-
-![Plant Details](screenshots/details.png)
-
-### Тъмна тема – начален екран
-
-![Dark Mode](screenshots/dark_mode.png)
-
-### Тъмна тема – колекция от растения
-
-![Dark Plants Collection](screenshots/plants_dark.png)
-
-### Камера и снимка на растение
-
-![Plant Photo](screenshots/plant_photo.png)
+| Детайлен екран | Заснемане на снимка |
+|:---:|:---:|
+| <img src="screenshots/details.png" width="250"> | <img src="screenshots/plant_photo.png" width="250"> |
 
 Функционалността за заснемане и съхраняване на снимки е тествана чрез Android емулатор.
+
+### Тъмна тема
+
+| Начален екран | Колекция от растения |
+|:---:|:---:|
+| <img src="screenshots/dark_mode.png" width="250"> | <img src="screenshots/plants_dark.png" width="250"> |
+
 
 ## 15. Инсталационен файл (APK)
 
