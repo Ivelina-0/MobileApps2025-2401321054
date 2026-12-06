@@ -32,6 +32,9 @@ class PlantsFragment : Fragment(R.layout.fragment_plants) {
         val recyclerPlants =
             view.findViewById<RecyclerView>(R.id.recyclerPlants)
 
+        val textEmptyPlants =
+            view.findViewById<View>(R.id.textEmptyPlants)
+
         val adapter = PlantAdapter { plant ->
 
             val arguments = Bundle().apply {
@@ -44,15 +47,32 @@ class PlantsFragment : Fragment(R.layout.fragment_plants) {
             )
         }
 
-
         recyclerPlants.layoutManager =
             LinearLayoutManager(requireContext())
 
         recyclerPlants.adapter = adapter
 
         viewModel.allPlants.observe(viewLifecycleOwner) { plants ->
+
             adapter.submitList(plants)
+
+            recyclerPlants.visibility = if (plants.isEmpty()) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
+
+            textEmptyPlants.visibility = if (plants.isEmpty()) {
+                View.VISIBLE
+            } else {
+                View.GONE
+            }
         }
+
+        view.findViewById<View>(R.id.buttonPlantsBack)
+            .setOnClickListener {
+                findNavController().popBackStack()
+            }
 
         view.findViewById<View>(R.id.buttonAddNewPlant)
             .setOnClickListener {
