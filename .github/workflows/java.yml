@@ -66,7 +66,25 @@ jobs:
           arch: x86_64
           target: google_apis
           disable-animations: true
-          script: bash gradlew :app:connectedDebugAndroidTest
+          script: >-
+            bash -c '
+            mkdir -p test-video;
+            adb shell screenrecord --time-limit 180 /sdcard/ui_test.mp4 &
+            recording_pid=$!;
+            sleep 2;
+            bash gradlew :app:connectedDebugAndroidTest;
+            status=$?;
+            adb shell pkill -INT screenrecord || true;
+            wait "$recording_pid" || true;
+            adb pull /sdcard/ui_test.mp4 test-video/ui_test.mp4 || true;
+            exit "$status"'
+
+      - name: Upload UI test video
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: myplants-ui-test-video
+          path: test-video/ui_test.mp4
 
       - name: Upload test reports
         if: always()
