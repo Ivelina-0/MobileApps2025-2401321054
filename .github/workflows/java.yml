@@ -1,0 +1,79 @@
+
+name: My Plants Android CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android SDK
+        run: sdkmanager "platforms;android-37"
+
+      - name: Build application
+        run: bash gradlew :app:assembleDebug
+
+      - name: Run unit tests
+        run: bash gradlew :app:testDebugUnitTest
+
+      - name: Generate coverage report
+        run: bash gradlew :app:createDebugUnitTestCoverageReport
+
+      - name: Check Kotlin code style
+        run: bash gradlew :app:ktlintCheck
+
+      - name: Run Android Lint
+        run: bash gradlew :app:lintDebug
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Build instrumented tests
+        run: bash gradlew :app:assembleDebugAndroidTest
+
+      - name: Run Espresso UI tests
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          disable-animations: true
+          script: bash gradlew :app:connectedDebugAndroidTest
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: myplants-test-reports
+          path: app/build/reports/
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: myplants-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
