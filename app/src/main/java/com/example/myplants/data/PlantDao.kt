@@ -25,4 +25,11 @@ interface PlantDao {
 
     @Delete
     suspend fun deletePlant(plant: Plant)
+
+    @Query("UPDATE plants SET imagePath = :imagePath WHERE id = :plantId")
+    suspend fun updatePlantPhoto(
+        plantId: Int,
+        imagePath: String
+    ): Int
+
 }

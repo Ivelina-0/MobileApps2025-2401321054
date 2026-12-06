@@ -65,4 +65,11 @@ class PlantViewModel(
         repository.deletePlant(plant)
     }
 
+    suspend fun savePlantPhoto(
+        plantId: Int,
+        imagePath: String
+    ): Int {
+        return repository.updatePlantPhoto(plantId, imagePath)
+    }
+
 }

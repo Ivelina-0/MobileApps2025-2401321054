@@ -23,4 +23,12 @@ class PlantRepository(private val plantDao: PlantDao) {
     suspend fun deletePlant(plant: Plant) {
         plantDao.deletePlant(plant)
     }
+
+    suspend fun updatePlantPhoto(
+        plantId: Int,
+        imagePath: String
+    ): Int {
+        return plantDao.updatePlantPhoto(plantId, imagePath)
+    }
+
 }

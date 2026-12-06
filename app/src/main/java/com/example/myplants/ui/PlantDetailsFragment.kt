@@ -20,6 +20,13 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import android.graphics.BitmapFactory
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.FileProvider
+import com.google.android.material.button.MaterialButton
+import java.io.File
+import java.util.UUID
 
 class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
 
@@ -27,8 +34,107 @@ class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
 
     private var currentPlant: Plant? = null
 
+
+    private var pendingPhotoName: String? = null
+
+    private val takePictureLauncher = registerForActivityResult(
+        ActivityResultContracts.TakePicture()
+    ) { success ->
+
+        val photoName = pendingPhotoName
+
+        pendingPhotoName = null
+
+        if (photoName != null) {
+
+            val file = File(
+                File(requireContext().filesDir, "plant_images"),
+                photoName
+            )
+
+            if (success && file.exists() && file.length() > 0) {
+
+                val plantId = requireArguments().getInt("plantId")
+                val oldPhotoName = currentPlant?.imagePath
+
+                viewLifecycleOwner.lifecycleScope.launch {
+                    try {
+
+                        val updated = viewModel.savePlantPhoto(
+                            plantId,
+                            photoName
+                        )
+
+                        if (updated > 0) {
+
+                            if (oldPhotoName != null &&
+                                oldPhotoName != photoName
+                            ) {
+                                File(file.parentFile, oldPhotoName).delete()
+                            }
+
+                            Toast.makeText(
+                                requireContext(),
+                                R.string.plant_photo_saved,
+                                Toast.LENGTH_SHORT
+                            ).show()
+
+                        } else {
+                            file.delete()
+
+                            Toast.makeText(
+                                requireContext(),
+                                R.string.error_plant_photo,
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+
+                    } catch (exception: CancellationException) {
+                        throw exception
+
+                    } catch (exception: Exception) {
+
+                        android.util.Log.e(
+                            "PlantDetails",
+                            "Photo save failed",
+                            exception
+                        )
+
+                        Toast.makeText(
+                            requireContext(),
+                            R.string.error_plant_photo,
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+
+            } else {
+                file.delete()
+            }
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        pendingPhotoName =
+            savedInstanceState?.getString("pendingPhotoName")
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+
+        outState.putString("pendingPhotoName", pendingPhotoName)
+    }
+
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        view.findViewById<View>(R.id.buttonTakePhoto)
+            .setOnClickListener {
+                openCamera()
+            }
 
         val database = PlantDatabase.getDatabase(requireContext())
         val repository = PlantRepository(database.plantDao())
@@ -200,6 +306,8 @@ class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
 
     private fun displayPlant(view: View, plant: Plant) {
 
+        showPlantPhoto(view, plant)
+
         val notSpecified = getString(R.string.details_not_specified)
 
         view.findViewById<TextView>(R.id.textDetailsName).text =
@@ -301,4 +409,122 @@ class PlantDetailsFragment : Fragment(R.layout.fragment_plant_details) {
         calendar.add(Calendar.DAY_OF_YEAR, days)
         return calendar.timeInMillis
     }
+
+
+    private fun openCamera() {
+
+        if (currentPlant == null) return
+
+        try {
+
+            val directory = File(
+                requireContext().filesDir,
+                "plant_images"
+            )
+
+            if (!directory.exists()) {
+                directory.mkdirs()
+            }
+
+            val photoName = "plant_${UUID.randomUUID()}.jpg"
+
+            val photoFile = File(directory, photoName)
+
+            photoFile.createNewFile()
+
+            pendingPhotoName = photoName
+
+            val photoUri = FileProvider.getUriForFile(
+                requireContext(),
+                "${requireContext().packageName}.fileprovider",
+                photoFile
+            )
+
+            takePictureLauncher.launch(photoUri)
+
+        } catch (exception: Exception) {
+
+            pendingPhotoName?.let { name ->
+                File(
+                    File(requireContext().filesDir, "plant_images"),
+                    name
+                ).delete()
+            }
+
+            pendingPhotoName = null
+
+            android.util.Log.e(
+                "PlantDetails",
+                "Camera failed",
+                exception
+            )
+
+            Toast.makeText(
+                requireContext(),
+                R.string.error_camera_unavailable,
+                Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    private fun showPlantPhoto(view: View, plant: Plant) {
+
+        val imageView =
+            view.findViewById<ImageView>(R.id.imagePlantPhoto)
+
+        val buttonPhoto =
+            view.findViewById<MaterialButton>(R.id.buttonTakePhoto)
+
+        val photoName = plant.imagePath
+
+        if (!photoName.isNullOrBlank()) {
+
+            val photoFile = File(
+                File(requireContext().filesDir, "plant_images"),
+                photoName
+            )
+
+            if (photoFile.exists()) {
+
+                val options = BitmapFactory.Options().apply {
+                    inJustDecodeBounds = true
+                }
+
+                BitmapFactory.decodeFile(
+                    photoFile.absolutePath,
+                    options
+                )
+
+                var sampleSize = 1
+
+                while (
+                    options.outWidth / sampleSize > 1600 ||
+                    options.outHeight / sampleSize > 1600
+                ) {
+                    sampleSize *= 2
+                }
+
+                options.inSampleSize = sampleSize
+                options.inJustDecodeBounds = false
+
+                val bitmap = BitmapFactory.decodeFile(
+                    photoFile.absolutePath,
+                    options
+                )
+
+                if (bitmap != null) {
+                    imageView.setImageBitmap(bitmap)
+                    imageView.visibility = View.VISIBLE
+                    buttonPhoto.setText(R.string.plant_change_photo)
+                    return
+                }
+            }
+        }
+
+        imageView.setImageDrawable(null)
+        imageView.visibility = View.GONE
+        buttonPhoto.setText(R.string.plant_take_photo)
+    }
+
+
 }
