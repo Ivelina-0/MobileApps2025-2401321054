@@ -17,20 +17,23 @@ import java.text.DateFormat
 import java.util.Date
 
 class HomeFragment : Fragment(R.layout.fragment_home) {
-
     private lateinit var viewModel: PlantViewModel
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?,
+    ) {
         super.onViewCreated(view, savedInstanceState)
 
         val database = PlantDatabase.getDatabase(requireContext())
         val repository = PlantRepository(database.plantDao())
         val factory = PlantViewModelFactory(repository)
 
-        viewModel = ViewModelProvider(
-            requireActivity(),
-            factory
-        )[PlantViewModel::class.java]
+        viewModel =
+            ViewModelProvider(
+                requireActivity(),
+                factory,
+            )[PlantViewModel::class.java]
 
         val textPlantCount =
             view.findViewById<TextView>(R.id.textPlantCount)
@@ -40,34 +43,37 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
         viewModel.allPlants.observe(viewLifecycleOwner) { plants ->
 
-            textPlantCount.text = resources.getQuantityString(
-                R.plurals.plant_count,
-                plants.size,
-                plants.size
-            )
+            textPlantCount.text =
+                resources.getQuantityString(
+                    R.plurals.plant_count,
+                    plants.size,
+                    plants.size,
+                )
 
             textCollectionMessage.setText(
                 if (plants.isEmpty()) {
                     R.string.home_empty_collection
                 } else {
                     R.string.home_collection_message
-                }
+                },
             )
 
             updateCareSummary(view, plants)
         }
 
-        view.findViewById<View>(R.id.buttonViewPlants)
+        view
+            .findViewById<View>(R.id.buttonViewPlants)
             .setOnClickListener {
                 findNavController().navigate(
-                    R.id.action_homeFragment_to_plantsFragment
+                    R.id.action_homeFragment_to_plantsFragment,
                 )
             }
 
-        view.findViewById<View>(R.id.buttonAddPlant)
+        view
+            .findViewById<View>(R.id.buttonAddPlant)
             .setOnClickListener {
                 findNavController().navigate(
-                    R.id.action_homeFragment_to_addPlantFragment
+                    R.id.action_homeFragment_to_addPlantFragment,
                 )
             }
     }
@@ -86,42 +92,45 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
 
     private fun updateCareSummary(
         view: View,
-        plants: List<Plant>
+        plants: List<Plant>,
     ) {
-
         val textCareSummary =
             view.findViewById<TextView>(R.id.textCareSummary)
 
         val summary = CareSchedule.summarize(plants)
 
-        val careMessage = if (
-            summary.wateringDue == 0 &&
-            summary.fertilizingDue == 0
-        ) {
-            getString(R.string.home_no_care_today)
-        } else {
-            getString(
-                R.string.home_care_due,
-                summary.wateringDue,
-                summary.fertilizingDue
-            )
-        }
+        val careMessage =
+            if (
+                summary.wateringDue == 0 &&
+                summary.fertilizingDue == 0
+            ) {
+                getString(R.string.home_no_care_today)
+            } else {
+                getString(
+                    R.string.home_care_due,
+                    summary.wateringDue,
+                    summary.fertilizingDue,
+                )
+            }
 
-        val nextCareMessage = summary.nextUpcoming?.let {
-            val formattedDate =
-                DateFormat.getDateInstance(DateFormat.MEDIUM)
-                    .format(Date(it))
+        val nextCareMessage =
+            summary.nextUpcoming?.let {
+                val formattedDate =
+                    DateFormat
+                        .getDateInstance(DateFormat.MEDIUM)
+                        .format(Date(it))
 
-            getString(
-                R.string.home_next_care,
-                formattedDate
-            )
-        }
+                getString(
+                    R.string.home_next_care,
+                    formattedDate,
+                )
+            }
 
-        textCareSummary.text = if (nextCareMessage != null) {
-            "$careMessage\n$nextCareMessage"
-        } else {
-            careMessage
-        }
+        textCareSummary.text =
+            if (nextCareMessage != null) {
+                "$careMessage\n$nextCareMessage"
+            } else {
+                careMessage
+            }
     }
 }

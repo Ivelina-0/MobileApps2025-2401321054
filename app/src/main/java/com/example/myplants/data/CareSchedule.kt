@@ -3,14 +3,16 @@ package com.example.myplants.data
 import java.util.Calendar
 
 object CareSchedule {
-
     data class Summary(
         val wateringDue: Int,
         val fertilizingDue: Int,
-        val nextUpcoming: Long?
+        val nextUpcoming: Long?,
     )
 
-    fun nextDate(timestamp: Long, days: Int): Long {
+    fun nextDate(
+        timestamp: Long,
+        days: Int,
+    ): Long {
         val calendar = Calendar.getInstance()
         calendar.timeInMillis = timestamp
         calendar.add(Calendar.DAY_OF_YEAR, days)
@@ -31,9 +33,8 @@ object CareSchedule {
 
     fun summarize(
         plants: List<Plant>,
-        now: Long = System.currentTimeMillis()
+        now: Long = System.currentTimeMillis(),
     ): Summary {
-
         val today = startOfDay(now)
 
         var wateringDue = 0
@@ -42,20 +43,21 @@ object CareSchedule {
         val upcomingDates = mutableListOf<Long>()
 
         for (plant in plants) {
-
-            val wateringDate = startOfDay(
-                nextDate(
-                    plant.lastWatered,
-                    plant.wateringInterval
+            val wateringDate =
+                startOfDay(
+                    nextDate(
+                        plant.lastWatered,
+                        plant.wateringInterval,
+                    ),
                 )
-            )
 
-            val fertilizingDate = startOfDay(
-                nextDate(
-                    plant.lastFertilized ?: plant.acquisitionDate,
-                    plant.fertilizingInterval
+            val fertilizingDate =
+                startOfDay(
+                    nextDate(
+                        plant.lastFertilized ?: plant.acquisitionDate,
+                        plant.fertilizingInterval,
+                    ),
                 )
-            )
 
             if (wateringDate <= today) {
                 wateringDue++
@@ -73,9 +75,7 @@ object CareSchedule {
         return Summary(
             wateringDue = wateringDue,
             fertilizingDue = fertilizingDue,
-            nextUpcoming = upcomingDates.minOrNull()
+            nextUpcoming = upcomingDates.minOrNull(),
         )
     }
 }
-
-

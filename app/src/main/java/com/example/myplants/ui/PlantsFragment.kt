@@ -14,20 +14,23 @@ import com.example.myplants.viewmodel.PlantViewModel
 import com.example.myplants.viewmodel.PlantViewModelFactory
 
 class PlantsFragment : Fragment(R.layout.fragment_plants) {
-
     private lateinit var viewModel: PlantViewModel
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?,
+    ) {
         super.onViewCreated(view, savedInstanceState)
 
         val database = PlantDatabase.getDatabase(requireContext())
         val repository = PlantRepository(database.plantDao())
         val factory = PlantViewModelFactory(repository)
 
-        viewModel = ViewModelProvider(
-            requireActivity(),
-            factory
-        )[PlantViewModel::class.java]
+        viewModel =
+            ViewModelProvider(
+                requireActivity(),
+                factory,
+            )[PlantViewModel::class.java]
 
         val recyclerPlants =
             view.findViewById<RecyclerView>(R.id.recyclerPlants)
@@ -35,17 +38,19 @@ class PlantsFragment : Fragment(R.layout.fragment_plants) {
         val textEmptyPlants =
             view.findViewById<View>(R.id.textEmptyPlants)
 
-        val adapter = PlantAdapter { plant ->
+        val adapter =
+            PlantAdapter { plant ->
 
-            val arguments = Bundle().apply {
-                putInt("plantId", plant.id)
+                val arguments =
+                    Bundle().apply {
+                        putInt("plantId", plant.id)
+                    }
+
+                findNavController().navigate(
+                    R.id.action_plantsFragment_to_plantDetailsFragment,
+                    arguments,
+                )
             }
-
-            findNavController().navigate(
-                R.id.action_plantsFragment_to_plantDetailsFragment,
-                arguments
-            )
-        }
 
         recyclerPlants.layoutManager =
             LinearLayoutManager(requireContext())
@@ -56,34 +61,39 @@ class PlantsFragment : Fragment(R.layout.fragment_plants) {
 
             adapter.submitList(plants)
 
-            recyclerPlants.visibility = if (plants.isEmpty()) {
-                View.GONE
-            } else {
-                View.VISIBLE
-            }
+            recyclerPlants.visibility =
+                if (plants.isEmpty()) {
+                    View.GONE
+                } else {
+                    View.VISIBLE
+                }
 
-            textEmptyPlants.visibility = if (plants.isEmpty()) {
-                View.VISIBLE
-            } else {
-                View.GONE
-            }
+            textEmptyPlants.visibility =
+                if (plants.isEmpty()) {
+                    View.VISIBLE
+                } else {
+                    View.GONE
+                }
         }
 
-        view.findViewById<View>(R.id.buttonPlantsBack)
+        view
+            .findViewById<View>(R.id.buttonPlantsBack)
             .setOnClickListener {
                 findNavController().popBackStack()
             }
 
-        view.findViewById<View>(R.id.buttonAddNewPlant)
+        view
+            .findViewById<View>(R.id.buttonAddNewPlant)
             .setOnClickListener {
                 findNavController().navigate(
-                    R.id.action_plantsFragment_to_addPlantFragment
+                    R.id.action_plantsFragment_to_addPlantFragment,
                 )
             }
     }
 
     override fun onDestroyView() {
-        view?.findViewById<RecyclerView>(R.id.recyclerPlants)
+        view
+            ?.findViewById<RecyclerView>(R.id.recyclerPlants)
             ?.adapter = null
 
         super.onDestroyView()

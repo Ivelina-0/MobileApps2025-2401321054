@@ -3,18 +3,15 @@ package com.example.myplants.data
 
 import androidx.lifecycle.LiveData
 
-class PlantRepository(private val plantDao: PlantDao) {
-
+class PlantRepository(
+    private val plantDao: PlantDao,
+) {
     val allPlants: LiveData<List<Plant>> =
         plantDao.getAllPlants()
 
-    fun getPlantById(id: Int): LiveData<Plant?> {
-        return plantDao.getPlantById(id)
-    }
+    fun getPlantById(id: Int): LiveData<Plant?> = plantDao.getPlantById(id)
 
-    suspend fun insertPlant(plant: Plant): Long {
-        return plantDao.insertPlant(plant)
-    }
+    suspend fun insertPlant(plant: Plant): Long = plantDao.insertPlant(plant)
 
     suspend fun updatePlant(plant: Plant) {
         plantDao.updatePlant(plant)
@@ -26,9 +23,6 @@ class PlantRepository(private val plantDao: PlantDao) {
 
     suspend fun updatePlantPhoto(
         plantId: Int,
-        imagePath: String
-    ): Int {
-        return plantDao.updatePlantPhoto(plantId, imagePath)
-    }
-
+        imagePath: String,
+    ): Int = plantDao.updatePlantPhoto(plantId, imagePath)
 }

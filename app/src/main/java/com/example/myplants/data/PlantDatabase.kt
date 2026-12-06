@@ -9,28 +9,27 @@ import androidx.room.RoomDatabase
 @Database(
     entities = [Plant::class],
     version = 1,
-    exportSchema = false
+    exportSchema = false,
 )
 abstract class PlantDatabase : RoomDatabase() {
-
     abstract fun plantDao(): PlantDao
 
     companion object {
-
         @Volatile
-        private var INSTANCE: PlantDatabase? = null
+        private var databaseInstance: PlantDatabase? = null
 
-        fun getDatabase(context: Context): PlantDatabase {
-            return INSTANCE ?: synchronized(this) {
-                val instance = Room.databaseBuilder(
-                    context.applicationContext,
-                    PlantDatabase::class.java,
-                    "my_plants_database"
-                ).build()
+        fun getDatabase(context: Context): PlantDatabase =
+            databaseInstance ?: synchronized(this) {
+                val instance =
+                    Room
+                        .databaseBuilder(
+                            context.applicationContext,
+                            PlantDatabase::class.java,
+                            "my_plants_database",
+                        ).build()
 
-                INSTANCE = instance
+                databaseInstance = instance
                 instance
             }
-        }
     }
 }

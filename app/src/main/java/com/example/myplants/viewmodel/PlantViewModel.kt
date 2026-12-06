@@ -9,15 +9,12 @@ import com.example.myplants.data.PlantRepository
 import kotlinx.coroutines.launch
 
 class PlantViewModel(
-    private val repository: PlantRepository
+    private val repository: PlantRepository,
 ) : ViewModel() {
-
     val allPlants: LiveData<List<Plant>> =
         repository.allPlants
 
-    fun getPlantById(id: Int): LiveData<Plant?> {
-        return repository.getPlantById(id)
-    }
+    fun getPlantById(id: Int): LiveData<Plant?> = repository.getPlantById(id)
 
     fun insertPlant(plant: Plant) {
         viewModelScope.launch {
@@ -40,16 +37,16 @@ class PlantViewModel(
     fun waterPlant(plant: Plant) {
         updatePlant(
             plant.copy(
-                lastWatered = System.currentTimeMillis()
-            )
+                lastWatered = System.currentTimeMillis(),
+            ),
         )
     }
 
     fun fertilizePlant(plant: Plant) {
         updatePlant(
             plant.copy(
-                lastFertilized = System.currentTimeMillis()
-            )
+                lastFertilized = System.currentTimeMillis(),
+            ),
         )
     }
 
@@ -67,9 +64,6 @@ class PlantViewModel(
 
     suspend fun savePlantPhoto(
         plantId: Int,
-        imagePath: String
-    ): Int {
-        return repository.updatePlantPhoto(plantId, imagePath)
-    }
-
+        imagePath: String,
+    ): Int = repository.updatePlantPhoto(plantId, imagePath)
 }

@@ -19,5 +19,5 @@ data class Plant(
     val sunlight: String = "",
     val condition: String = "Healthy",
     val notes: String = "",
-    val imagePath: String? = null
+    val imagePath: String? = null,
 )

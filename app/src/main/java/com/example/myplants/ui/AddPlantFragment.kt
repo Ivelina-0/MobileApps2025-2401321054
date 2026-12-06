@@ -19,23 +19,27 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
-
     private lateinit var viewModel: PlantViewModel
     private var currentPlant: Plant? = null
 
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+    override fun onViewCreated(
+        view: View,
+        savedInstanceState: Bundle?,
+    ) {
         super.onViewCreated(view, savedInstanceState)
 
         val database = PlantDatabase.getDatabase(requireContext())
         val repository = PlantRepository(database.plantDao())
         val factory = PlantViewModelFactory(repository)
 
-        viewModel = ViewModelProvider(
-            requireActivity(),
-            factory
-        )[PlantViewModel::class.java]
+        viewModel =
+            ViewModelProvider(
+                requireActivity(),
+                factory,
+            )[PlantViewModel::class.java]
 
         val plantId = arguments?.getInt("plantId", -1) ?: -1
         val isEditMode = plantId != -1
@@ -79,11 +83,12 @@ class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
             view.findViewById<MaterialButton>(R.id.buttonCancel)
 
         if (isEditMode) {
-
-            view.findViewById<TextView>(R.id.textFormTitle)
+            view
+                .findViewById<TextView>(R.id.textFormTitle)
                 .setText(R.string.edit_plant_title)
 
-            view.findViewById<TextView>(R.id.textFormSubtitle)
+            view
+                .findViewById<TextView>(R.id.textFormSubtitle)
                 .setText(R.string.edit_plant_subtitle)
 
             buttonSave.setText(R.string.edit_plant_save)
@@ -91,7 +96,8 @@ class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
 
             var formLoaded = savedInstanceState != null
 
-            viewModel.getPlantById(plantId)
+            viewModel
+                .getPlantById(plantId)
                 .observe(viewLifecycleOwner) { plant ->
 
                     if (plant != null) {
@@ -103,11 +109,11 @@ class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
                             editLocation.setText(plant.location)
 
                             editWateringInterval.setText(
-                                plant.wateringInterval.toString()
+                                String.format(Locale.ROOT, "%d", plant.wateringInterval),
                             )
 
                             editFertilizingInterval.setText(
-                                plant.fertilizingInterval.toString()
+                                String.format(Locale.ROOT, "%d", plant.fertilizingInterval),
                             )
 
                             editSunlight.setText(plant.sunlight)
@@ -124,7 +130,6 @@ class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
         }
 
         buttonSave.setOnClickListener {
-
             layoutPlantName.error = null
             layoutWateringInterval.error = null
             layoutFertilizingInterval.error = null
@@ -132,10 +137,16 @@ class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
             val name = editPlantName.text.toString().trim()
 
             val wateringInterval =
-                editWateringInterval.text.toString().trim().toIntOrNull()
+                editWateringInterval.text
+                    .toString()
+                    .trim()
+                    .toIntOrNull()
 
             val fertilizingInterval =
-                editFertilizingInterval.text.toString().trim().toIntOrNull()
+                editFertilizingInterval.text
+                    .toString()
+                    .trim()
+                    .toIntOrNull()
 
             if (name.isBlank()) {
                 layoutPlantName.error =
@@ -167,47 +178,46 @@ class AddPlantFragment : Fragment(R.layout.fragment_add_plant) {
                 return@setOnClickListener
             }
 
-            val plant = (existingPlant ?: Plant(name = name)).copy(
-                name = name,
-                species = editSpecies.text.toString().trim(),
-                location = editLocation.text.toString().trim(),
-                wateringInterval = wateringInterval,
-                fertilizingInterval = fertilizingInterval,
-                sunlight = editSunlight.text.toString().trim(),
-                notes = editNotes.text.toString().trim()
-            )
+            val plant =
+                (existingPlant ?: Plant(name = name)).copy(
+                    name = name,
+                    species = editSpecies.text.toString().trim(),
+                    location = editLocation.text.toString().trim(),
+                    wateringInterval = wateringInterval,
+                    fertilizingInterval = fertilizingInterval,
+                    sunlight = editSunlight.text.toString().trim(),
+                    notes = editNotes.text.toString().trim(),
+                )
 
             buttonSave.isEnabled = false
             buttonCancel.isEnabled = false
 
             viewLifecycleOwner.lifecycleScope.launch {
                 try {
-
                     if (isEditMode) {
                         viewModel.savePlantChanges(plant)
                     } else {
                         viewModel.savePlant(plant)
                     }
-
                 } catch (exception: CancellationException) {
                     throw exception
-
                 } catch (exception: Exception) {
-
                     buttonSave.isEnabled = true
                     buttonCancel.isEnabled = true
 
-                    val message = if (isEditMode) {
-                        R.string.error_plant_update
-                    } else {
-                        R.string.error_plant_save
-                    }
+                    val message =
+                        if (isEditMode) {
+                            R.string.error_plant_update
+                        } else {
+                            R.string.error_plant_save
+                        }
 
-                    Toast.makeText(
-                        requireContext(),
-                        message,
-                        Toast.LENGTH_SHORT
-                    ).show()
+                    Toast
+                        .makeText(
+                            requireContext(),
+                            message,
+                            Toast.LENGTH_SHORT,
+                        ).show()
 
                     return@launch
                 }
